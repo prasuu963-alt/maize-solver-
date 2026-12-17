@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #0B1020;
+  --color-surface-container-low: #0E1528;
+  --color-surface-container: #121A2D;
+  --color-surface-container-high: #1A243D;
+  --color-on-surface: #EFF0FF;
+  --color-on-surface-variant: #A6AAC0;
+  --color-outline: #414658;
+  --color-outline-variant: #2B3041;
+
+  --color-primary: #7C9CFF;
+  --color-on-primary: #00174C;
+  --color-primary-container: #163F9E;
+  --color-on-primary-container: #DBE1FF;
+
+  --color-secondary: #54D6E8;
+  --color-on-secondary: #001F24;
+  --color-secondary-container: #004F57;
+  --color-on-secondary-container: #CFF8FF;
+
+  --color-start: #35D39A;
+  --color-on-start: #002114;
+  --color-destination: #FF6B7D;
+  --color-on-destination: #40000E;
+  --color-path: #F4C96B;
+  --color-on-path: #261A00;
+
+  --color-maze-open: #F4F7FF;
+  --color-maze-wall: #161E35;
+  --color-maze-visited: #3658B7;
+  --color-maze-frontier: #54D6E8;
+
+  --color-success: #35D39A;
+  --color-on-success: #002114;
+  --color-warning: #F4C96B;
+  --color-on-warning: #261A00;
+  --color-error: #FF6B7D;
+  --color-on-error: #40000E;
+
+  --radius-cell: 3px;
+  --radius-sm: 8px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #0B1020;
+    color: #EFF0FF;
+  }
+
+  select option {
+    background-color: #1A243D;
+    color: #EFF0FF;
+  }
+}
+
+@keyframes cellPop {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-cell-pop {
+  animation: cellPop 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cell-pop {
+    animation: none;
+  }
+}

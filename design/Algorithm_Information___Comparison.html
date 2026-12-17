@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MazeLab — Algorithm Information &amp; Comparison</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cf1335cd20dd9c9c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B1020',
+        'surface-container-low': '#0E1528',
+        'surface-container': '#121A2D',
+        'surface-container-high': '#1A243D',
+        'on-surface': '#EFF0FF',
+        'on-surface-variant': '#A6AAC0',
+        'outline': '#414658',
+        'outline-variant': '#2B3041',
+        'primary': '#7C9CFF',
+        'on-primary': '#00174C',
+        'primary-container': '#163F9E',
+        'on-primary-container': '#DBE1FF',
+        'secondary': '#54D6E8',
+        'on-secondary': '#001F24',
+        'secondary-container': '#004F57',
+        'on-secondary-container': '#CFF8FF',
+        'start': '#35D39A',
+        'on-start': '#002114',
+        'destination': '#FF6B7D',
+        'on-destination': '#40000E',
+        'path': '#F4C96B',
+        'on-path': '#261A00',
+        'maze-open': '#F4F7FF',
+        'maze-wall': '#161E35',
+        'maze-visited': '#3658B7',
+        'maze-frontier': '#54D6E8',
+        'success': '#35D39A',
+        'on-success': '#002114',
+        'warning': '#F4C96B',
+        'on-warning': '#261A00',
+        'error': '#FF6B7D',
+        'on-error': '#40000E',
+      },
+      borderRadius: {
+        'cell': '3px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'cell-paint': '120ms',
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'cell-paint': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'cell-paint': 'ease-out',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Navigation Bar (shared shell) -->
+    <header class="h-16 bg-surface-container-low border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-lg shrink-0">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded bg-primary-container border border-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-on-primary-container">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <path d="M9 3v6h6V3"></path>
+            <path d="M3 15h6v6"></path>
+            <path d="M15 15h6"></path>
+            <path d="M15 9v6"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-headline text-headline-md text-on-surface">MazeLab</span>
+            <span class="font-mono text-mono-sm text-primary bg-surface-container-high px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">v2.4</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant hidden sm:inline">Explore. Search. Find the Way.</span>
+        </div>
+      </div>
+
+      <nav aria-label="Workspace views" class="hidden md:flex items-center gap-gutter-xs p-gutter-xs bg-surface-container border border-outline-variant rounded">
+        <a href="../main-dashboard/MainDashboard.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">grid_on</span>
+          <span>Visualizer</span>
+        </a>
+        <a href="../algorithm-comparison/AlgorithmComparison.html" aria-current="page" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md">
+          <span class="material-symbols-outlined text-headline-sm text-primary" aria-hidden="true">analytics</span>
+          <span>Compare Algorithms</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md">
+        <span data-component-id="badge-status-ready" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-start" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Ready</span>
+        </span>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="View MazeLab on GitHub" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Comparison Content -->
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-6xl mx-auto w-full">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-display-lg-mobile md:text-headline-lg text-on-surface">Algorithm Information &amp; Comparison</h1>
+          <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+            Compare traversal strategies, time and space complexity, and empirical benchmark results on a 21 × 21 unweighted maze.
+          </p>
+        </div>
+
+        <a href="../main-dashboard/MainDashboard.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">play_arrow</span>
+          <span>Open Visualizer</span>
+        </a>
+      </div>
+
+      <!-- 4 Algorithm Summary Cards -->
+      <section aria-label="Algorithm summaries" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-headline-sm text-on-surface">BFS</span>
+              <span class="font-mono text-mono-sm text-primary bg-surface-container-high px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">Queue</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Expands uniformly in concentric rings from the start cell. Always finds the shortest path on unweighted grids.
+            </p>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Shortest Path</span>
+            <span class="font-label text-label-md text-start">Guaranteed</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-headline-sm text-on-surface">DFS</span>
+              <span class="font-mono text-mono-sm text-destination bg-surface-container-high px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">Stack</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Plunges down a single corridor until hitting a dead end, then backtracks. Fast memory footprint, non-optimal route.
+            </p>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Shortest Path</span>
+            <span class="font-label text-label-md text-destination">Not Guaranteed</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-secondary rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-headline-sm text-on-surface">A* Search</span>
+              <span class="font-mono text-mono-sm text-secondary bg-surface-container-high px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">Min-Heap + h</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Uses Manhattan distance heuristic to steer toward the goal, exploring significantly fewer nodes than BFS or Dijkstra.
+            </p>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Shortest Path</span>
+            <span class="font-label text-label-md text-start">Guaranteed</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-headline-sm text-on-surface">Dijkstra&#39;s</span>
+              <span class="font-mono text-mono-sm text-path bg-surface-container-high px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">Priority Queue</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Tracks cumulative edge cost from the origin. Equivalent to BFS when all grid edges have uniform weight 1.
+            </p>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Shortest Path</span>
+            <span class="font-label text-label-md text-start">Guaranteed</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Complexity & Benchmark Comparison Table -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Complexity &amp; Benchmark Matrix (21 × 21 Reference Maze)</h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant">Start (1,1) → Goal (19,19)</span>
+        </div>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container border border-outline-variant rounded-xl">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Algorithm</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Time Complexity</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Space Complexity</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Nodes Explored</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Path Length</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Runtime</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Breadth-First Search (BFS)</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">O(V + E)</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">O(V)</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums">198</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-start tabular-nums">40 steps</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">1.92 ms</span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Depth-First Search (DFS)</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">O(V + E)</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">O(V)</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums">164</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-destination tabular-nums">68 steps</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">1.45 ms</span>
+                </td>
+              </tr>
+
+              <tr class="bg-surface-container-high">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">A* Search</span>
+                    <span class="font-label text-label-sm text-on-secondary bg-secondary px-gutter-sm py-gutter-xs rounded-sm">Fastest</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary">O(E log V)</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">O(V)</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-secondary tabular-nums">118</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-start tabular-nums">40 steps</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-secondary tabular-nums">1.38 ms</span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Dijkstra&#39;s Algorithm</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">O((V + E) log V)</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">O(V)</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums">198</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-start tabular-nums">40 steps</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">2.41 ms</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

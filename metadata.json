@@ -1,0 +1,6 @@
+{
+  "name": "MazeLab",
+  "description": "Interactive maze generation and pathfinding algorithm visualizer featuring BFS, DFS, A* Search, and Dijkstra's Algorithm.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
